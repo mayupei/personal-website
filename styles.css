@@ -171,29 +171,54 @@ a:hover {
 /* ******************************************************************************* */
 /* project page */
 
-.project + .project {
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.project p {
-  margin: 0;
+.project {
+  padding: 0px 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 32px;
 }
 
 .project-title {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.6rem;
   font-size: 1.3rem;
   line-height: 1.3;
 }
 
-.project-topics {
-  color: var(--muted);
-  font-size: 0.9rem;
+.project p {
+  margin: 0 0 0.3rem;   /* top, left/right, bottom: no space above, a small gap below */
 }
 
-.project p.project-link {
-  margin: 0.25rem 0 0.9rem;
+.project-summary {
+  margin: 0 0 0.75rem;
+}
+
+.project-links {
+  margin-top: 1.25rem;
+}
+
+.project-links a {
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+/* expandable full description */
+.project-details {
+  margin-top: 1rem;
+}
+
+.project-details summary {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.project-details summary:hover {
+  color: var(--accent-hover);
+}
+
+.project-details p {
+  margin: 0.75rem 0 0;
   font-size: 0.95rem;
 }
 
@@ -290,10 +315,13 @@ a:hover {
     font-size: 1.6rem;
   }
 
-  .project + .project {
-    margin-top: 2rem;
-    padding-top: 2rem;
+  .project {
+    padding: 20px;
   }
+
+  /* .project + .project {
+    margin-top: 20px;
+  } */
 
   .project-title {
     font-size: 1.15rem;
