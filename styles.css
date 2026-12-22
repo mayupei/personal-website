@@ -183,8 +183,8 @@ a:hover {
 
 .project {
   padding: 0px 32px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  /* border: 1px solid var(--border);
+  border-radius: 12px; */
   margin-bottom: 32px;
 }
 
