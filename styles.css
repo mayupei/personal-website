@@ -204,3 +204,87 @@ a:hover {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* ******************************************************************************* */
+/* phones and narrow windows */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  /* name on top, menu underneath */
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 20px;
+  }
+
+  .site-title {
+    font-size: 20px;
+  }
+
+  .navigation {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+
+  .navigation a {
+    font-size: 15px;
+  }
+
+  /* home: photo above the bio */
+  .main-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 20px;
+  }
+
+  .profile img {
+    max-width: 140px;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .main-subpage {
+    padding: 32px 20px 60px;
+  }
+
+  .page-title {
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+  }
+
+  .project + .project {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+  }
+
+  /* work: dates and location on one line above each job */
+  .work-experience {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .work-experience + .work-experience {
+    margin-top: 1.75rem;
+  }
+
+  .time-location {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .job-title {
+    font-size: 1.1rem;
+  }
+}
