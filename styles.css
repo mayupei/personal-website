@@ -225,14 +225,11 @@ a:hover {
 /* ******************************************************************************* */
 /* work experience page */
 
+/* each entry: dates on the left, job on the right */
 .work-experience {
   display: grid;
   grid-template-columns: 150px 1fr;
-  gap: 32px;
-}
-
-.work-experience + .work-experience {
-  margin-top: 2rem;
+  gap: 24px;
 }
 
 .work-experience p {
@@ -245,14 +242,43 @@ a:hover {
   font-size: 0.9rem;
 }
 
+/* the timeline: a line down the left edge of each job, with a dot at the top.
+   Space between entries is padding (not margin) so the line stays unbroken. */
+.job {
+  position: relative;
+  padding: 0 0 2.25rem 28px;
+  border-left: 2px solid var(--border);
+}
+
+.work-experience:last-child .job {
+  padding-bottom: 0;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: -7px; /* centres the 12px dot on the 2px line */
+  width: 12px;
+  height: 12px;
+  background-color: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
 .job-title {
-  margin: 0;
+  margin: 0 0 0.4rem;
   font-size: 1.15rem;
   line-height: 1.35;
 }
 
-.work-experience p.company {
-  margin-bottom: 0.4rem;
+.job-sep {
+  margin: 0 0.15em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.company {
   font-weight: 500;
 }
 
@@ -327,14 +353,29 @@ a:hover {
     font-size: 1.15rem;
   }
 
-  /* work: dates and location on one line above each job */
+  /* work: dates and location on one line above each job,
+     and the timeline line moves to the left edge of the whole entry */
   .work-experience {
     grid-template-columns: 1fr;
     gap: 2px;
+    position: relative;
+    padding: 0 0 1.75rem 24px;
+    border-left: 2px solid var(--border);
   }
 
-  .work-experience + .work-experience {
-    margin-top: 1.75rem;
+  .work-experience:last-child {
+    padding-bottom: 0;
+  }
+
+  .job,
+  .work-experience:last-child .job {
+    position: static;
+    padding: 0;
+    border-left: 0;
+  }
+
+  .job::before {
+    top: 0.25rem;
   }
 
   .time-location {
